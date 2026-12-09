@@ -1,0 +1,20 @@
+{
+    "name": "bitbybit/dompetku-api",
+    "description": "REST API keuangan pribadi untuk Milestone 2 PWD 2026",
+    "type": "project",
+    "require": {
+        "php": "^8.3",
+        "ext-pdo_pgsql": "*",
+        "laravel/framework": "^13.0",
+        "firebase/php-jwt": "^7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "preferred-install": "dist"
+    }
+}
