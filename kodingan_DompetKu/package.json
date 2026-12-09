@@ -1,0 +1,11 @@
+{
+  "name": "dompetku-local-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Prototipe frontend DompetKu untuk Pandu",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check assets/app.js && node --check assets/data.js && node --check server.mjs"
+  }
+}
