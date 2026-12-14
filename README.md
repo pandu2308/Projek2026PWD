@@ -8,6 +8,10 @@ DompetKu membantu pengguna mencatat pemasukan dan pengeluaran, memindahkan saldo
 
 ## Panduan memeriksa proyek
 
+**Laporan M1 · Perencanaan dan desain sistem**
+
+[1. Identitas kelompok](Milestone%201/README.md#1-identitas-kelompok) · [2. Rancangan aplikasi web](Milestone%201/README.md#2-rancangan-aplikasi-web) · [3. Desain basis data](Milestone%201/README.md#3-desain-basis-data-erd) · [4. Repositori dan inisialisasi](Milestone%201/README.md#4-repositori--inisialisasi-proyek)
+
 | Tahap | Isi repositori | Bukti dan dokumentasi |
 | --- | --- | --- |
 | **[M1 · Perencanaan dan setup](Milestone%201/)** | Rancangan sistem, lima tabel berelasi, pembagian tugas dan inisialisasi Vite | [Alur pengguna](Milestone%201/Rancangan-Sistem.md) · [Desain data](Milestone%201/database/) · [Simulasi anggaran](Milestone%201/frontend/) |
