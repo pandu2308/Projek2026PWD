@@ -6,6 +6,16 @@ DompetKu mencatat pemasukan, pengeluaran dan transfer antardompet. Pengguna dapa
 
 [Daftar rute](backend/routes/api.php) · [Kontrak API](docs/API.md) · [Koleksi Postman](postman/DompetKu-M2.postman_collection.json) · [Environment lokal](postman/DompetKu-Lokal.postman_environment.json)
 
+## Hasil pengujian
+
+**[Buka laporan M2 dan 22 gambar bukti pengujian](pengujian_postman/README.md)**
+
+Pada 14 Desember 2026, Postman menjalankan 69 permintaan dalam satu iterasi di Windows. Seluruh 202 pemeriksaan lulus. Skenario mencakup CRUD, validasi data, pembatasan akses antar akun, pencabutan JWT dan penanganan kesalahan 4xx serta 5xx.
+
+[![Ringkasan Postman dengan 202 pemeriksaan lulus](pengujian_postman/01-ringkasan-postman.png)](pengujian_postman/README.md)
+
+*Hasil Postman Runner pada 14 Desember 2026. Durasi 1 menit 14 detik, tanpa pemeriksaan gagal atau dilewati.*
+
 ## Implementasi
 
 | Kebutuhan | Perilaku yang diperiksa | Kode dan dokumentasi |

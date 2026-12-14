@@ -1,0 +1,7 @@
+LULUS  Hanya dua rute publik
+LULUS  26 rute privat memakai middleware jwt
+LULUS  Identitas, versi sesi dan TTL 3600 detik
+LULUS  Token diterima satu detik sebelum kedaluwarsa
+LULUS  Token ditolak tepat saat kedaluwarsa
+LULUS  Token dengan kunci berbeda ditolak
+LULUS  Token yang tidak lengkap ditolak
