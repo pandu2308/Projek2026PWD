@@ -18,6 +18,14 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions) {
         $exceptions->shouldRenderJsonWhen(fn () => true);
+        $exceptions->respond(function ($response) {
+            $response->headers->set('Cache-Control', 'no-store, private');
+            $response->headers->set('X-Content-Type-Options', 'nosniff');
+            if ($response->getStatusCode() === 401) {
+                $response->headers->set('WWW-Authenticate', 'Bearer');
+            }
+            return $response;
+        });
         $exceptions->render(function (Throwable $e, Request $request) {
             if ($e instanceof ValidationException) {
                 return response()->json(['message' => 'Periksa isian formulir.', 'errors' => $e->errors()], 422);

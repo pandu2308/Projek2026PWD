@@ -24,6 +24,11 @@ class Input
         return Validator::make($input, $rules)->validate();
     }
 
+    public static function email(): array
+    {
+        return ['bail', ...self::plain(255), 'email:rfc'];
+    }
+
     public static function plain(int $max, bool $optional = false): array
     {
         return [$optional ? 'nullable' : 'required', 'string', "max:$max", 'not_regex:/[<>\p{Cc}]/u'];

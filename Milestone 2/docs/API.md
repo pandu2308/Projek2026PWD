@@ -1,6 +1,6 @@
 # Kontrak REST API DompetKu
 
-Alamat lokal bawaan adalah `http://127.0.0.1:8000/api`. Semua endpoint memakai JSON. POST dan PATCH memerlukan header `Content-Type: application/json` dan body objek. Kirim `{}` untuk logout. Selain daftar dan login, sertakan `Authorization: Bearer <access_token>`. Satu token berlaku satu jam. Logout atau penggantian password membatalkan semua token terdahulu milik akun.
+Alamat lokal bawaan adalah `http://127.0.0.1:8000/api`. Semua endpoint memakai JSON. POST dan PATCH memerlukan header `Content-Type: application/json` dan body objek. Kirim `{}` untuk logout. Selain daftar dan login, sertakan `Authorization: Bearer <access_token>`. Satu token berlaku satu jam. JWT membawa klaim iss, aud, sub, ver, iat dan exp. Login ulang diperlukan setelah beralih dari paket lama. Logout atau penggantian password membatalkan semua token terdahulu milik akun.
 
 ## Endpoint
 
@@ -64,7 +64,7 @@ Ganti ID contoh dengan ID yang dikembalikan API untuk akun yang sedang login. Ni
 - Saldo dompet adalah saldo awal ditambah pemasukan dan transfer masuk, lalu dikurangi pengeluaran dan transfer keluar. Cek saldo memakai saldo terkini setelah perubahan. Transfer memakai dua dompet berbeda milik pengguna dan dikeluarkan dari laporan arus kas.
 - Setiap permintaan tulis privat mengunci baris pengguna dalam satu transaksi database. Jika perubahan membuat saldo terkini negatif, penyimpanan dibatalkan. Pengoreksian dan penghapusan pemasukan atau transfer juga memeriksa saldo yang terdampak.
 - Satu kategori pengeluaran memiliki paling banyak satu anggaran per pengguna per bulan. `spent` menjumlahkan pengeluaran aktif, `remaining` adalah batas dikurangi realisasi, dan `used_percent` adalah persentase pemakaian.
-- Identitas pengguna diambil dari JWT. Kueri terikat pada pemilik. Kolom request yang tidak terdaftar ditolak, termasuk `user_id`. Query Builder mengikat parameter SQL. Kata sandi disimpan sebagai hash, dan frontend M3 perlu menampilkan teks respons melalui interpolasi teks biasa.
+- Identitas pengguna diambil dari JWT. Kueri terikat pada pemilik. Kolom request yang tidak terdaftar ditolak, termasuk `user_id`. Query Builder mengikat parameter SQL. Kata sandi disimpan sebagai hash, dan halaman demonstrasi menampilkan teks respons melalui textContent.
 
 ## Bentuk respons
 

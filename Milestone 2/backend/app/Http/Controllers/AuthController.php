@@ -20,7 +20,7 @@ class AuthController
     public function register(Request $request)
     {
         $data = Input::fields($request, ['nama' => Input::plain(120),
-            'email' => ['required','string','email:rfc','max:255'], 'password' => Input::password()]);
+            'email' => Input::email(), 'password' => Input::password()]);
         $email = strtolower($data['email']);
         $id = DB::table('users')->insertGetId(['nama' => $data['nama'], 'email' => $email,
             'password_hash' => Hash::make($data['password'])]);
@@ -29,7 +29,7 @@ class AuthController
 
     public function login(Request $request)
     {
-        $data = Input::fields($request, ['email' => ['required','string','email:rfc','max:255'],
+        $data = Input::fields($request, ['email' => Input::email(),
             'password' => ['required','string','max:256']]);
         $user = DB::table('users')->where('email', strtolower($data['email']))->where('is_active', true)->first();
         abort_unless($user && strlen($data['password']) <= 72 && !str_contains($data['password'], "\0") && Hash::check($data['password'], $user->password_hash), 401);
@@ -45,7 +45,7 @@ class AuthController
     public function update(Request $request)
     {
         $data = Input::fields($request, ['nama' => Input::plain(120),
-            'email' => ['required','string','email:rfc','max:255']], true);
+            'email' => Input::email()], true);
         if (isset($data['email'])) {
             $data['email'] = strtolower($data['email']);
         }
@@ -58,7 +58,7 @@ class AuthController
     {
         $data = Input::fields($request, ['current_password' => ['required','string','max:256'],
             'password' => Input::password()]);
-        if (str_contains($data['current_password'], "\0") || !Hash::check($data['current_password'], $request->user()->password_hash)) {
+        if (strlen($data['current_password']) > 72 || str_contains($data['current_password'], "\0") || !Hash::check($data['current_password'], $request->user()->password_hash)) {
             throw ValidationException::withMessages(['current_password' => 'Password saat ini keliru.']);
         }
         DB::table('users')->where('id', $request->user()->id)->increment('token_version', 1,

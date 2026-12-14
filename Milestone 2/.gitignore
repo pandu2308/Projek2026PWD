@@ -1,0 +1,12 @@
+/php84/
+/php84-*.zip
+/.php-download-*/
+/backend/.env
+/backend/storage/logs/*.log
+
+/koneksi.ini
+/.env
+/desktop.ini
+Thumbs.db
+/results.json
+*.log

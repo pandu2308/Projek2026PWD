@@ -12,9 +12,9 @@ class JwtSession
 {
     public function handle(Request $request, Closure $next)
     {
-        $token = $request->bearerToken();
-        abort_unless($token, 401);
-        $claims = Tokens::verify($token);
+        $authorization = (string) $request->header('Authorization', '');
+        abort_unless(preg_match('/^Bearer +([^\s,]+)$/iD', $authorization, $match), 401);
+        $claims = Tokens::verify($match[1]);
         $write = !$request->isMethodSafe();
         if ($write) {
             DB::beginTransaction();

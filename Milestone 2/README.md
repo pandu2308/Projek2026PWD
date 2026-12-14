@@ -1,76 +1,63 @@
-# DompetKu · Backend Milestone 2
+# DompetKu · Milestone 2
 
-**Pemrograman Web Dinamis 2026 · Tim BitByBit.** DompetKu mencatat pemasukan, pengeluaran, dan transfer antardompet pribadi. Paket ini berisi source REST API Laravel, migration PostgreSQL, dan koleksi Postman untuk mendemonstrasikan CRUD serta keamanan sisi server sesuai halaman 3 panduan proyek PWD.
+**Backend API dan keamanan sisi server** · Tim BitByBit · Pemrograman Web Dinamis 2026
 
-## Jalankan di komputer tim
+DompetKu mencatat pemasukan, pengeluaran dan transfer antardompet. Pengguna dapat menetapkan anggaran bulanan per kategori, melihat sisa anggaran dan memeriksa arus kas. Laravel menangani 28 rute API dan PostgreSQL menyimpan data keuangan setiap akun.
 
-Siapkan PHP 8.3 atau lebih baru yang kompatibel dengan Laravel 13, Composer 2, dan PostgreSQL. Aktifkan ekstensi PHP `pdo_pgsql`, `mbstring`, `openssl`, dan `xml`. Jalankan perintah di terminal VS Code. Composer akan memeriksa kebutuhan ekstensi lain saat instalasi.
+[Daftar rute](backend/routes/api.php) · [Kontrak API](docs/API.md) · [Koleksi Postman](postman/DompetKu-M2.postman_collection.json) · [Environment lokal](postman/DompetKu-Lokal.postman_environment.json)
 
-1. Ekstrak ZIP. Buka folder `DompetKu-M2`.
-2. Di pgAdmin, buat **database PostgreSQL kosong** bernama `dompetku_m2`. Jika memakai terminal PostgreSQL, perintahnya `CREATE DATABASE dompetku_m2;`. Gunakan database lokal khusus proyek agar nama tabel tidak berbenturan.
-3. Siapkan backend.
+## Implementasi
 
-   ```sh
-   cd backend
-   composer install
-   php -r "copy('.env.example', '.env');"
-   php artisan key:generate
-   ```
+| Kebutuhan | Perilaku yang diperiksa | Kode dan dokumentasi |
+| --- | --- | --- |
+| Operasi CRUD | Pengguna membuat, membaca, mengubah dan menghapus atau mengarsipkan data miliknya. | [Controller](backend/app/Http/Controllers/) dan [skema PostgreSQL](backend/database/sql/dompetku.sql) |
+| Autentikasi JWT | Registrasi dan login terbuka. Sebanyak 26 rute lain memerlukan token. Logout dan perubahan kata sandi membatalkan token lama. | [AuthController](backend/app/Http/Controllers/AuthController.php), [Tokens](backend/app/Support/Tokens.php) dan [JwtSession](backend/app/Http/Middleware/JwtSession.php) |
+| Validasi dan kepemilikan | Server memeriksa bentuk JSON dan isian. Kueri menggunakan parameter dan membatasi data sesuai pemilik. | [Input](backend/app/Support/Input.php), [Ledger](backend/app/Support/Ledger.php) dan [keamanan](docs/Keamanan.md) |
+| Penanganan kesalahan | API mengirim pesan JSON untuk kesalahan 4xx dan 5xx. Skenario 500 berjalan di server uji kedua. | [Respons API](backend/bootstrap/app.php) dan [69 skenario pengujian](docs/Daftar-permintaan.md) |
 
-4. Buka `backend/.env`. Isi `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` sesuai PostgreSQL di komputermu. Contoh bawaan memakai database `dompetku_m2` di port 5432.
-5. Buat tabel dan jalankan API.
+## Menjalankan aplikasi lokal
 
-   ```sh
-   php artisan migrate
-   php artisan route:list --path=api
-   php artisan serve --host=127.0.0.1 --port=8000
-   ```
+Siapkan PHP 8.4.1 atau versi 8.x yang lebih baru, Composer 2 dan PostgreSQL. Aktifkan ekstensi `pdo_pgsql`, `mbstring`, `openssl`, `fileinfo`, `dom`, `xml` dan `tokenizer`. Gunakan direktori kerja di luar direktori publik web.
 
-6. Buka `http://127.0.0.1:8000/api/me`. Sebelum login, respons yang diharapkan adalah HTTP **401** dengan pesan **Silakan login.** Biarkan terminal server tetap terbuka saat menjalankan Postman.
+### Windows
 
-Migration membuat lima tabel dan tiga view dari desain SQL tim. Akun dan transaksi uji dibuat oleh koleksi Postman. Simpan `composer.lock` yang dihasilkan instalasi pertama bersama source tim agar komputer berikutnya memakai versi dependensi yang sama.
+Buka PowerShell di folder `Milestone 2`. Pasang dependensi sesuai `composer.lock` dan salin templat konfigurasi jika belum ada.
 
-## Coba alur lengkap lewat Postman
+```powershell
+composer install --working-dir=backend --prefer-dist
+if (!(Test-Path koneksi.ini)) { Copy-Item koneksi.example.ini koneksi.ini }
+```
 
-1. Di Postman Desktop pilih **Import**. Pilih kedua berkas JSON di folder `postman/`.
-2. Pilih environment **DompetKu • Lokal**. Buka koleksi **DompetKu | M2 PWD 2026** lalu pilih **Run collection**. Jalankan folder 01 sampai 05 sesuai urutan.
-3. Request pertama membuat identitas uji unik. Login mengisi token Bearer otomatis. Request berikutnya menyimpan ID dompet, kategori, transaksi, dan anggaran dari respons server ke environment lokal.
-4. Periksa hasil assertion. Contoh alurnya mulai dari Rp100.000 di Tunai, pemasukan Rp30.000, dan pengeluaran yang dikoreksi menjadi Rp25.000. Setelah transfer Rp10.000 ke Bank, saldo Tunai seharusnya **Rp95.000**, saldo Bank **Rp10.000**, dan total **Rp105.000**. Anggaran Rp55.000 menyisakan **Rp30.000**.
-5. Folder 04 memeriksa validasi serta akses antar-dua akun uji. Folder 05 menguji penghapusan, pengarsipan, dan pembatalan token setelah logout. Setiap run baru membuat dua akun uji baru.
+Sesuaikan `koneksi.ini` dengan nama database uji, akun PostgreSQL dan port lokal. Jalankan `.\JALANKAN.bat` dan masukkan kata sandi di terminal. Peluncur meminta konfirmasi jika database belum ada dan menjalankan migrasi pada database kosong. Buka [halaman uji lokal](http://127.0.0.1:8000/).
 
-### Menguji respons 500
+<details>
+<summary>Instalasi manual dengan Bash dan berkas .env</summary>
 
-Folder 06 memakai **instance API lokal kedua** dengan koneksi database yang sengaja diarahkan ke port kosong. Jika `faultBaseUrl` kosong, Postman melewati request itu. Untuk mendemonstrasikan respons 500, gunakan langkah berikut.
+Buat database uji PostgreSQL kosong, misalnya `dompetku_m2`. Dari folder `Milestone 2`, jalankan langkah berikut.
 
-1. Biarkan server utama dan PostgreSQL menyala. Buka terminal baru di folder `backend`. Pastikan port 1 di loopback tidak menjalankan PostgreSQL. Jalankan satu perintah sesuai sistem operasi.
+```bash
+cd backend
+composer install --prefer-dist
+test -f .env || cp .env.example .env
+php artisan config:clear
+```
 
-   **Windows PowerShell**
+Sesuaikan `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` dan `DB_PASSWORD` pada `backend/.env`. Jalankan `php artisan key:generate` hanya jika `APP_KEY` masih kosong.
 
-   ```powershell
-   $env:DB_HOST = '127.0.0.1'
-   $env:DB_PORT = '1'
-   php -S 127.0.0.1:8001 -t public public/index.php
-   ```
+```bash
+php artisan migrate
+php artisan route:list --path=api
+php tests/check_jwt.php
+php -S 127.0.0.1:8000 -t public ../router-lokal.php
+```
 
-   **Linux atau macOS**
+</details>
 
-   ```sh
-   DB_HOST=127.0.0.1 DB_PORT=1 php -S 127.0.0.1:8001 -t public public/index.php
-   ```
+## Menjalankan pengujian
 
-2. Di environment Postman isi `faultBaseUrl` dengan `http://127.0.0.1:8001/api`. Jalankan **06 • Gangguan server lokal (5xx)**. Login uji membaca database dan memicu respons **500**. Assertion memeriksa pesan JSON generik. Untuk demonstrasi ini, gunakan konfigurasi lokal tanpa cache konfigurasi Laravel.
-3. Selesai menguji, hentikan server kedua dengan Ctrl+C, tutup terminal itu, dan kosongkan `faultBaseUrl`. Server utama tetap dapat dipakai untuk demo biasa.
+1. Biarkan server utama aktif di port `8000`. Akses `GET /api/me` tanpa token seharusnya menghasilkan `401`.
+2. Buka terminal kedua. Di Windows, jalankan `.\CEK_JWT.bat` lalu `.\UJI_500.bat` dari `Milestone 2`. Untuk Bash, ikuti [petunjuk server uji kedua](docs/Postman.md). Server di port `8001` khusus untuk simulasi gangguan.
+3. Impor [kedua berkas JSON](postman/) ke Postman. Pilih **DompetKu M2 • Lokal** dan jalankan **DompetKu M2 | API PHP dan JWT** dari folder 01 hingga 07 secara berurutan, satu iterasi.
+4. Bandingkan hasil dengan [daftar pemeriksaan](docs/Daftar-permintaan.md). Setelah selesai, tekan `Ctrl+C` di masing-masing terminal server.
 
-## Isi paket untuk tim
-
-| Lokasi | Kegunaan |
-| --- | --- |
-| `backend/routes/api.php` | Daftar endpoint dan middleware JWT. |
-| `backend/app/Http/Controllers/` | Akun, dompet, kategori, transaksi, anggaran, ringkasan, dan laporan bulanan. |
-| `backend/app/Http/Middleware/` | Pemeriksaan JSON, autentikasi, dan transaksi database untuk operasi tulis. |
-| `backend/app/Support/` | Validasi isian, token, pemeriksaan kepemilikan, dan saldo. |
-| `backend/database/` | Migration beserta tabel dan view PostgreSQL. |
-| `docs/API.md` | Kontrak request, respons, dan aturan bisnis. |
-| `postman/` | Collection dengan assertion dan environment lokal kosong. |
-
-Untuk penyerahan, tim dapat memasukkan folder `backend`, `docs`, dan `postman` ke repositori kelompok. Gunakan `.env.example` sebagai contoh konfigurasi. Simpan `.env` serta token hasil uji di komputer masing-masing. Frontend HTML/JS dari prototipe sebelumnya merupakan pekerjaan terpisah pada tahap integrasi M3.
+Koleksi membuat dua akun uji per iterasi. Gunakan database uji. Simpan `.env`, `koneksi.ini`, token dan hasil ekspor mentah hanya di komputer lokal.

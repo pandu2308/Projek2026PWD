@@ -12,9 +12,12 @@ class TransactionController
 {
     public function index(Request $request)
     {
-        $filters = Validator::make($request->query(), ['kind' => ['sometimes','in:income,expense,transfer'],
-            'wallet_id' => ['sometimes','integer','min:1']])->validate();
+        $filters = Validator::make($request->query(), ['kind' => ['sometimes','string','in:income,expense,transfer'],
+            'wallet_id' => ['sometimes','integer','min:1','max:999999999999999999']])->validate();
         $q = Ledger::owned($request, 'transactions')->whereNull('deleted_at');
+        if (array_diff(array_keys($request->query()), ['month', 'kind', 'wallet_id'])) {
+            throw ValidationException::withMessages(['query' => 'Filter transaksi tidak dikenal.']);
+        }
         if ($request->query->has('month')) {
             $start = Input::month($request);
             $q->where('occurred_on', '>=', $start)->where('occurred_on', '<', date('Y-m-d', strtotime($start.' +1 month')));

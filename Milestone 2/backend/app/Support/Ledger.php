@@ -11,6 +11,11 @@ class Ledger
 {
     public static function owned(Request $request, string $table): Builder
     {
+        // Nama tabel berasal dari controller, sedangkan nilai pemilik diikat sebagai parameter.
+        if (!in_array($table, ['wallets', 'categories', 'transactions', 'budgets',
+            'wallet_balances', 'monthly_summary', 'budget_usage'], true)) {
+            throw new \LogicException('Tabel tidak dikenal.');
+        }
         return DB::table($table)->where($table.'.user_id', $request->user()->id);
     }
 

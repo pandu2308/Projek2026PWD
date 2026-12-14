@@ -1,0 +1,26 @@
+DompetKu | Tim BitByBit | Milestone 2
+
+Versi GitHub memuat kode sumber. Untuk menjalankan di Windows, buka
+PowerShell pada folder Milestone 2. Siapkan PHP 8.4.1 atau lebih baru
+dalam seri 8.x, Composer 2, ekstensi pdo_pgsql, dan PostgreSQL.
+
+1. Pasang dependensi lokal dengan perintah berikut.
+   composer install --working-dir=backend --prefer-dist
+
+2. Salin konfigurasi contoh bila belum ada.
+   if (!(Test-Path koneksi.ini)) { Copy-Item koneksi.example.ini koneksi.ini }
+
+3. Sesuaikan nama database uji, akun, dan port dalam koneksi.ini.
+   Biarkan kata sandi di luar berkas. Jalankan .\JALANKAN.bat
+   dan ikuti instruksi terminal. Gunakan basis data khusus pengujian.
+
+4. Buka http://127.0.0.1:8000/ untuk mencoba aplikasi. Gunakan akun uji.
+   Untuk memeriksa autentikasi, jalankan .\CEK_JWT.bat di terminal lain.
+
+5. Biarkan server utama berjalan. Siapkan server kedua dengan .\UJI_500.bat
+   sebelum menguji ketujuh folder Postman. Impor kedua JSON dari postman/.
+   Cara menjalankan dan membaca hasil ada di docs/Postman.md.
+
+6. Hentikan setiap server dengan Ctrl+C setelah selesai.
+
+Buka README.md untuk petunjuk instalasi manual dan tautan dokumentasi.

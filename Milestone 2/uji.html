@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DompetKu · Uji lokal</title>
+<link rel="stylesheet" href="/uji.css">
+<main>
+<header><strong><span class="logo">D</span>DompetKu</strong><span id="ping" role="status">Memeriksa API…</span></header>
+<div class="grid">
+<article>
+<section id="auth">
+<nav><button id="signup" aria-pressed="true">Daftar</button><button id="signin" aria-pressed="false">Masuk</button></nav>
+<h2 id="caption">Buat akun uji</h2>
+<form id="account">
+<label id="nameLabel">Nama<input id="nama" autocomplete="name" maxlength="120" required></label>
+<label>Email<input id="email" type="email" autocomplete="username" required placeholder="contoh@uji.test"></label>
+<label>Kata sandi<input id="pass" type="password" autocomplete="new-password" minlength="8" required placeholder="Minimal 8 karakter"></label>
+<button id="go">Daftar dan masuk</button>
+<small>Gunakan kata sandi khusus untuk akun uji. Kata sandi PostgreSQL hanya untuk terminal.</small>
+</form></section>
+<section id="home" hidden>
+<div class="row"><strong id="who"></strong><button class="quiet" id="logout">Keluar</button></div>
+<p id="session" class="note"></p><div class="money"><small>Saldo seluruh dompet</small><b id="balance"></b><div class="metric">Masuk bulan ini <span id="inc"></span></div><div class="metric">Keluar bulan ini <span id="out"></span></div></div>
+<h2>Catat transaksi uji</h2>
+<form id="add"><label>Jenis<select id="kind"><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></label>
+<label>Nominal (Rp)<input id="amount" type="number" min="1" max="999999999999" step="1" placeholder="30000" required></label>
+<small id="saveinfo"></small><button id="save">Simpan transaksi</button></form>
+</section>
+<p role="alert" class="note" id="msg"></p>
+</article>
+<aside><small>TIM BITBYBIT &nbsp; / &nbsp; MILESTONE 2</small><h1>Uji API di laptop</h1><p>Halaman ini terhubung ke backend Laravel dan PostgreSQL lokal. Akun dan transaksi yang disimpan akan tetap ada setelah server dimatikan.</p>
+<div class="statusBox"><h2>Autentikasi JWT</h2>
+<p id="jwtResult" class="note" role="status">Memeriksa akses tanpa token…</p>
+<button type="button" id="probe" class="quiet">Periksa akses profil</button></div>
+<h2>Aktivitas API</h2><div id="log" aria-live="polite"></div>
+<p class="note">Tanpa token, <b>GET /api/me</b> memberikan kode 401. Setelah masuk, permintaan yang sama seharusnya menghasilkan 200.</p>
+</aside></div>
+<article id="records" hidden>
+<div class="row"><h2>Riwayat transaksi</h2><button type="button" id="refresh" class="quiet">Muat ulang</button></div>
+<p class="note">Perubahan di sini tersimpan di PostgreSQL. Gunakan akun uji untuk demonstrasi.</p>
+<div id="rows"></div></article>
+<dialog id="change"><form id="edit"><h2>Ubah transaksi</h2>
+<label>Nominal baru (Rp)<input id="value" type="text" inputmode="decimal" autocomplete="off" required></label>
+<label>Catatan<input id="note" type="text" maxlength="500" autocomplete="off"></label>
+<div class="row"><button type="button" id="cancel" class="quiet">Batal</button><button id="apply">Simpan perubahan</button></div>
+<p id="warning" class="note" role="alert"></p></form></dialog>
+<footer>Pengujian lokal · Untuk mencoba semua rute, gunakan koleksi di folder postman. Memuat ulang halaman menghapus token dari halaman ini.</footer>
+</main>
+<script src="/uji.js"></script></html>
