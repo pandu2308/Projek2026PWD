@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1580 1050" width="1580" height="1050" role="img" aria-labelledby="title desc">
+<title id="title">DompetKu · Diagram relasi basis data</title>
+<desc id="desc">Pengguna memiliki dompet, kategori, transaksi dan anggaran. Transaksi terhubung ke dompet utama, dompet tujuan transfer atau kategori. Anggaran berlaku per kategori pengeluaran.</desc>
+<rect width="1580" height="1050" rx="22" fill="#f5f8f6"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#122f2a">
+<text x="40" y="59" fill="#122f2a" font-size="34" font-weight="700" text-anchor="start">DompetKu   /   Diagram relasi basis data</text>
+<text x="1540" y="58" fill="#366453" font-size="22" font-weight="600" text-anchor="end">Tim BitByBit      •      PostgreSQL</text>
+<g id="users" transform="translate(40 326)">
+<rect width="410" height="322" rx="13" fill="white" stroke="#b6cbc1" stroke-width="2"/>
+<path d="M0 52 V13 Q0 0 13 0 H397 Q410 0 410 13 V52Z" fill="#135545"/>
+<text x="18" y="35" fill="#ffffff" font-size="25" font-weight="700" text-anchor="start">users</text>
+<text x="14" y="80" fill="#10604b" font-size="15" font-weight="700" text-anchor="start">PK</text>
+<text x="53" y="80" fill="#143933" font-size="18" font-weight="600" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">id</text>
+<text x="396" y="80" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">bigint</text>
+<rect x="1" y="89" width="408" height="32" fill="#f1f6f7"/>
+<text x="14" y="112" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="112" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">nama</text>
+<text x="396" y="112" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">varchar(120)</text>
+<text x="14" y="144" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start">UK</text>
+<text x="53" y="144" fill="#143933" font-size="18" font-weight="600" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">email</text>
+<text x="396" y="144" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">varchar(255)</text>
+<rect x="1" y="153" width="408" height="32" fill="#f1f6f7"/>
+<text x="14" y="176" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="176" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">password_hash</text>
+<text x="396" y="176" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">varchar(255)</text>
+<text x="14" y="208" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="208" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">is_active</text>
+<text x="396" y="208" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">boolean</text>
+<rect x="1" y="217" width="408" height="32" fill="#f1f6f7"/>
+<text x="14" y="240" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="240" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">token_version</text>
+<text x="396" y="240" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">integer</text>
+<text x="14" y="272" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="272" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">created_at</text>
+<text x="396" y="272" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">timestamptz</text>
+<rect x="1" y="281" width="408" height="32" fill="#f1f6f7"/>
+<text x="14" y="304" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="304" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">updated_at</text>
+<text x="396" y="304" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">timestamptz</text>
+</g>
+<g id="wallets" transform="translate(585 100)">
+<rect width="410" height="354" rx="13" fill="white" stroke="#b6cbc1" stroke-width="2"/>
+<path d="M0 52 V13 Q0 0 13 0 H397 Q410 0 410 13 V52Z" fill="#135545"/>
+<text x="18" y="35" fill="#ffffff" font-size="25" font-weight="700" text-anchor="start">wallets</text>
+<text x="14" y="80" fill="#10604b" font-size="15" font-weight="700" text-anchor="start">PK</text>
+<text x="53" y="80" fill="#143933" font-size="18" font-weight="600" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">id</text>
+<text x="396" y="80" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">bigint</text>
+<rect x="1" y="89" width="408" height="32" fill="#f1f6f7"/>
+<text x="14" y="112" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start">FK</text>
+<text x="53" y="112" fill="#143933" font-size="18" font-weight="600" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">user_id</text>
+<text x="396" y="112" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">bigint</text>
+<text x="14" y="144" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="144" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">nama</text>
+<text x="396" y="144" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">varchar(80)</text>
+<rect x="1" y="153" width="408" height="32" fill="#f1f6f7"/>
+<text x="14" y="176" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="176" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">wallet_type</text>
+<text x="396" y="176" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">varchar(16)</text>
+<text x="14" y="208" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="208" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">opening_balance</text>
+<text x="396" y="208" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">numeric(18,2)</text>
+<rect x="1" y="217" width="408" height="32" fill="#f1f6f7"/>
+<text x="14" y="240" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="240" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">opening_date</text>
+<text x="396" y="240" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">date</text>
+<text x="14" y="272" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="272" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">is_active</text>
+<text x="396" y="272" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">boolean</text>
+<rect x="1" y="281" width="408" height="32" fill="#f1f6f7"/>
+<text x="14" y="304" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="304" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">created_at</text>
+<text x="396" y="304" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">timestamptz</text>
+<text x="14" y="336" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="336" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">updated_at</text>
+<text x="396" y="336" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">timestamptz</text>
+</g>
+<g id="transactions" transform="translate(1130 100)">
+<rect width="410" height="450" rx="13" fill="white" stroke="#b6cbc1" stroke-width="2"/>
+<path d="M0 52 V13 Q0 0 13 0 H397 Q410 0 410 13 V52Z" fill="#1d465a"/>
+<text x="18" y="35" fill="#ffffff" font-size="25" font-weight="700" text-anchor="start">transactions</text>
+<text x="14" y="80" fill="#10604b" font-size="15" font-weight="700" text-anchor="start">PK</text>
+<text x="53" y="80" fill="#143933" font-size="18" font-weight="600" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">id</text>
+<text x="396" y="80" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">bigint</text>
+<rect x="1" y="89" width="408" height="32" fill="#f1f6f7"/>
+<text x="14" y="112" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start">FK</text>
+<text x="53" y="112" fill="#143933" font-size="18" font-weight="600" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">user_id</text>
+<text x="396" y="112" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">bigint</text>
+<text x="14" y="144" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start">FK</text>
+<text x="53" y="144" fill="#143933" font-size="18" font-weight="600" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">wallet_id</text>
+<text x="396" y="144" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">bigint</text>
+<rect x="1" y="153" width="408" height="32" fill="#f1f6f7"/>
+<text x="14" y="176" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start">FK</text>
+<text x="53" y="176" fill="#143933" font-size="18" font-weight="600" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">destination_wallet_id</text>
+<text x="396" y="176" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">bigint</text>
+<text x="14" y="208" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start">FK</text>
+<text x="53" y="208" fill="#143933" font-size="18" font-weight="600" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">category_id</text>
+<text x="396" y="208" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">bigint</text>
+<rect x="1" y="217" width="408" height="32" fill="#f1f6f7"/>
+<text x="14" y="240" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start">FK</text>
+<text x="53" y="240" fill="#143933" font-size="18" font-weight="600" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">kind</text>
+<text x="396" y="240" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">varchar(8)</text>
+<text x="14" y="272" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="272" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">amount</text>
+<text x="396" y="272" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">numeric(18,2)</text>
+<rect x="1" y="281" width="408" height="32" fill="#f1f6f7"/>
+<text x="14" y="304" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="304" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">occurred_on</text>
+<text x="396" y="304" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">date</text>
+<text x="14" y="336" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="336" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">note</text>
+<text x="396" y="336" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">varchar(500)</text>
+<rect x="1" y="345" width="408" height="32" fill="#f1f6f7"/>
+<text x="14" y="368" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="368" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">created_at</text>
+<text x="396" y="368" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">timestamptz</text>
+<text x="14" y="400" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="400" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">updated_at</text>
+<text x="396" y="400" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">timestamptz</text>
+<rect x="1" y="409" width="408" height="32" fill="#f1f6f7"/>
+<text x="14" y="432" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="432" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">deleted_at</text>
+<text x="396" y="432" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">timestamptz</text>
+</g>
+<g id="budgets" transform="translate(585 622)">
+<rect width="410" height="322" rx="13" fill="white" stroke="#b6cbc1" stroke-width="2"/>
+<path d="M0 52 V13 Q0 0 13 0 H397 Q410 0 410 13 V52Z" fill="#1d465a"/>
+<text x="18" y="35" fill="#ffffff" font-size="25" font-weight="700" text-anchor="start">budgets</text>
+<text x="14" y="80" fill="#10604b" font-size="15" font-weight="700" text-anchor="start">PK</text>
+<text x="53" y="80" fill="#143933" font-size="18" font-weight="600" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">id</text>
+<text x="396" y="80" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">bigint</text>
+<rect x="1" y="89" width="408" height="32" fill="#f1f6f7"/>
+<text x="14" y="112" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start">FK</text>
+<text x="53" y="112" fill="#143933" font-size="18" font-weight="600" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">user_id</text>
+<text x="396" y="112" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">bigint</text>
+<text x="14" y="144" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start">FK</text>
+<text x="53" y="144" fill="#143933" font-size="18" font-weight="600" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">category_id</text>
+<text x="396" y="144" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">bigint</text>
+<rect x="1" y="153" width="408" height="32" fill="#f1f6f7"/>
+<text x="14" y="176" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start">FK</text>
+<text x="53" y="176" fill="#143933" font-size="18" font-weight="600" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">category_kind</text>
+<text x="396" y="176" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">varchar(8)</text>
+<text x="14" y="208" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="208" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">period_start</text>
+<text x="396" y="208" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">date</text>
+<rect x="1" y="217" width="408" height="32" fill="#f1f6f7"/>
+<text x="14" y="240" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="240" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">amount</text>
+<text x="396" y="240" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">numeric(18,2)</text>
+<text x="14" y="272" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="272" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">created_at</text>
+<text x="396" y="272" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">timestamptz</text>
+<rect x="1" y="281" width="408" height="32" fill="#f1f6f7"/>
+<text x="14" y="304" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="304" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">updated_at</text>
+<text x="396" y="304" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">timestamptz</text>
+</g>
+<g id="categories" transform="translate(1130 622)">
+<rect width="410" height="290" rx="13" fill="white" stroke="#b6cbc1" stroke-width="2"/>
+<path d="M0 52 V13 Q0 0 13 0 H397 Q410 0 410 13 V52Z" fill="#135545"/>
+<text x="18" y="35" fill="#ffffff" font-size="25" font-weight="700" text-anchor="start">categories</text>
+<text x="14" y="80" fill="#10604b" font-size="15" font-weight="700" text-anchor="start">PK</text>
+<text x="53" y="80" fill="#143933" font-size="18" font-weight="600" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">id</text>
+<text x="396" y="80" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">bigint</text>
+<rect x="1" y="89" width="408" height="32" fill="#f1f6f7"/>
+<text x="14" y="112" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start">FK</text>
+<text x="53" y="112" fill="#143933" font-size="18" font-weight="600" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">user_id</text>
+<text x="396" y="112" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">bigint</text>
+<text x="14" y="144" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="144" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">nama</text>
+<text x="396" y="144" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">varchar(80)</text>
+<rect x="1" y="153" width="408" height="32" fill="#f1f6f7"/>
+<text x="14" y="176" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="176" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">kind</text>
+<text x="396" y="176" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">varchar(8)</text>
+<text x="14" y="208" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="208" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">is_active</text>
+<text x="396" y="208" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">boolean</text>
+<rect x="1" y="217" width="408" height="32" fill="#f1f6f7"/>
+<text x="14" y="240" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="240" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">created_at</text>
+<text x="396" y="240" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">timestamptz</text>
+<text x="14" y="272" fill="#2b6585" font-size="15" font-weight="700" text-anchor="start"></text>
+<text x="53" y="272" fill="#143933" font-size="18" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">updated_at</text>
+<text x="396" y="272" fill="#475c63" font-size="16" font-weight="400" text-anchor="end">timestamptz</text>
+</g>
+<path d="M245 326 V205 H585" fill="none" stroke="#476d78" stroke-width="2.6" stroke-linejoin="round"/>
+<g transform="translate(245 326) rotate(-90)" fill="#f5f8f6" stroke="#476d78" stroke-width="2.6">
+<path d="M10 -9 V9"/>
+<path d="M18 -9 V9"/>
+</g>
+<g transform="translate(585 205) rotate(180)" fill="#f5f8f6" stroke="#476d78" stroke-width="2.6">
+<path d="M0 -9 L15 0 L0 9" fill="none"/><circle cx="24" r="6"/>
+</g>
+<text x="412" y="189" fill="#476d78" font-size="17" font-weight="600" text-anchor="middle">memiliki dompet</text>
+<path d="M245 648 V728 H585" fill="none" stroke="#476d78" stroke-width="2.6" stroke-linejoin="round"/>
+<g transform="translate(245 648) rotate(90)" fill="#f5f8f6" stroke="#476d78" stroke-width="2.6">
+<path d="M10 -9 V9"/>
+<path d="M18 -9 V9"/>
+</g>
+<g transform="translate(585 728) rotate(180)" fill="#f5f8f6" stroke="#476d78" stroke-width="2.6">
+<path d="M0 -9 L15 0 L0 9" fill="none"/><circle cx="24" r="6"/>
+</g>
+<text x="411" y="711" fill="#476d78" font-size="17" font-weight="600" text-anchor="middle">menetapkan anggaran</text>
+<path d="M450 512 H1130" fill="none" stroke="#476d78" stroke-width="2.6" stroke-linejoin="round"/>
+<g transform="translate(450 512) rotate(0)" fill="#f5f8f6" stroke="#476d78" stroke-width="2.6">
+<path d="M10 -9 V9"/>
+<path d="M18 -9 V9"/>
+</g>
+<g transform="translate(1130 512) rotate(180)" fill="#f5f8f6" stroke="#476d78" stroke-width="2.6">
+<path d="M0 -9 L15 0 L0 9" fill="none"/><circle cx="24" r="6"/>
+</g>
+<text x="788" y="499" fill="#476d78" font-size="17" font-weight="600" text-anchor="middle">mencatat transaksi</text>
+<path d="M450 565 H1058 V728 H1130" fill="none" stroke="#476d78" stroke-width="2.6" stroke-linejoin="round"/>
+<g transform="translate(450 565) rotate(0)" fill="#f5f8f6" stroke="#476d78" stroke-width="2.6">
+<path d="M10 -9 V9"/>
+<path d="M18 -9 V9"/>
+</g>
+<g transform="translate(1130 728) rotate(180)" fill="#f5f8f6" stroke="#476d78" stroke-width="2.6">
+<path d="M0 -9 L15 0 L0 9" fill="none"/><circle cx="24" r="6"/>
+</g>
+<text x="788" y="554" fill="#476d78" font-size="17" font-weight="600" text-anchor="middle">membuat kategori</text>
+<path d="M995 238 H1130" fill="none" stroke="#476d78" stroke-width="2.6" stroke-linejoin="round"/>
+<g transform="translate(995 238) rotate(0)" fill="#f5f8f6" stroke="#476d78" stroke-width="2.6">
+<path d="M10 -9 V9"/>
+<path d="M18 -9 V9"/>
+</g>
+<g transform="translate(1130 238) rotate(180)" fill="#f5f8f6" stroke="#476d78" stroke-width="2.6">
+<path d="M0 -9 L15 0 L0 9" fill="none"/><circle cx="24" r="6"/>
+</g>
+<text x="1063" y="224" fill="#476d78" font-size="17" font-weight="600" text-anchor="middle">utama</text>
+<path d="M995 270 H1130" fill="none" stroke="#966022" stroke-width="2.6" stroke-linejoin="round"/>
+<g transform="translate(995 270) rotate(0)" fill="#f5f8f6" stroke="#966022" stroke-width="2.6">
+<path d="M10 -9 V9"/>
+<circle cx="22" r="6"/>
+</g>
+<g transform="translate(1130 270) rotate(180)" fill="#f5f8f6" stroke="#966022" stroke-width="2.6">
+<path d="M0 -9 L15 0 L0 9" fill="none"/><circle cx="24" r="6"/>
+</g>
+<text x="1063" y="294" fill="#966022" font-size="17" font-weight="600" text-anchor="middle">tujuan</text>
+<path d="M1337 622 V550" fill="none" stroke="#966022" stroke-width="2.6" stroke-linejoin="round"/>
+<g transform="translate(1337 622) rotate(-90)" fill="#f5f8f6" stroke="#966022" stroke-width="2.6">
+<path d="M10 -9 V9"/>
+<circle cx="22" r="6"/>
+</g>
+<g transform="translate(1337 550) rotate(90)" fill="#f5f8f6" stroke="#966022" stroke-width="2.6">
+<path d="M0 -9 L15 0 L0 9" fill="none"/><circle cx="24" r="6"/>
+</g>
+<text x="1388" y="591" fill="#966022" font-size="17" font-weight="600" text-anchor="middle">kategori</text>
+<path d="M1130 760 H995" fill="none" stroke="#476d78" stroke-width="2.6" stroke-linejoin="round"/>
+<g transform="translate(1130 760) rotate(180)" fill="#f5f8f6" stroke="#476d78" stroke-width="2.6">
+<path d="M10 -9 V9"/>
+<path d="M18 -9 V9"/>
+</g>
+<g transform="translate(995 760) rotate(0)" fill="#f5f8f6" stroke="#476d78" stroke-width="2.6">
+<path d="M0 -9 L15 0 L0 9" fill="none"/><circle cx="24" r="6"/>
+</g>
+<text x="1063" y="790" fill="#476d78" font-size="17" font-weight="600" text-anchor="middle">kategori</text>
+<path d="M40 980 H1540" stroke="#c5d6ce" stroke-width="2"/>
+<text x="40" y="1021" fill="#294b41" font-size="18" font-weight="600" text-anchor="start">PK · Kunci utama      /      FK · Kunci asing      /      UK · Kunci unik</text>
+<path d="M740 1014 h43" stroke="#476d78" stroke-width="2.6"/>
+<g transform="translate(740 1014) rotate(0)" fill="#f5f8f6" stroke="#476d78" stroke-width="2.6">
+<path d="M10 -9 V9"/>
+<path d="M18 -9 V9"/>
+</g>
+<text x="795" y="1021" fill="#294b41" font-size="18" font-weight="400" text-anchor="start">Tepat satu</text>
+<path d="M958 1014 h43" stroke="#476d78" stroke-width="2.6"/>
+<g transform="translate(958 1014) rotate(0)" fill="#f5f8f6" stroke="#476d78" stroke-width="2.6">
+<path d="M10 -9 V9"/>
+<circle cx="22" r="6"/>
+</g>
+<text x="1013" y="1021" fill="#294b41" font-size="18" font-weight="400" text-anchor="start">Nol atau satu</text>
+<path d="M1220 1014 h43" stroke="#476d78" stroke-width="2.6"/>
+<g transform="translate(1220 1014) rotate(0)" fill="#f5f8f6" stroke="#476d78" stroke-width="2.6">
+<path d="M0 -9 L15 0 L0 9" fill="none"/><circle cx="24" r="6"/>
+</g>
+<text x="1275" y="1021" fill="#294b41" font-size="18" font-weight="400" text-anchor="start">Nol atau banyak</text>
+</g>
+</svg>
