@@ -1,0 +1,23 @@
+# Konfigurasi lokal
+.env
+.env.*
+!.env.example
+koneksi.ini
+*.log
+*.pem
+*.key
+
+# Dependensi, proses build dan cache
+node_modules/
+dist/
+.vite/
+coverage/
+vendor/
+php84/
+
+# Berkas sistem operasi dan editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.swp

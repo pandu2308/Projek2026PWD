@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#103e34">
+    <title>Simulasi anggaran · DompetKu</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./src/style.css">
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><span aria-hidden="true">D</span>DompetKu</div>
+      <span>Tim BitByBit <b>·</b> M1</span>
+    </header>
+    <main>
+      <h1>Simulasi anggaran bulanan</h1>
+      <p class="intro">Coba ubah batas dan pengeluaran untuk melihat sisa anggaran satu kategori.</p>
+      <div class="simulator">
+        <form>
+          <label for="kategori">Kategori pengeluaran</label>
+          <select id="kategori">
+            <option>Makan</option>
+            <option>Transportasi</option>
+            <option>Hiburan</option>
+          </select>
+          <label for="batas">Batas bulanan</label>
+          <div class="rupiah">
+            <span>Rp</span>
+            <input id="batas" required type="text" inputmode="numeric" maxlength="12"
+                   pattern="[0-9]+" value="55000" aria-describedby="petunjuk">
+          </div>
+          <label for="belanja">Total pengeluaran</label>
+          <div class="rupiah">
+            <span>Rp</span>
+            <input id="belanja" required type="text" inputmode="numeric" maxlength="12"
+                   pattern="[0-9]+" value="25000" aria-describedby="petunjuk">
+          </div>
+          <small id="petunjuk">Masukkan rupiah tanpa titik atau koma.</small>
+          <div class="buttons">
+            <button type="button" id="contoh">Coba melebihi batas</button>
+            <button type="reset">Atur ulang</button>
+          </div>
+        </form>
+        <section aria-label="Perhitungan anggaran" aria-live="polite" aria-atomic="true">
+          <p class="category" id="nama"></p>
+          <p id="status"></p>
+          <strong id="nilai"></strong>
+          <div class="track" aria-hidden="true"><div id="batang"></div></div>
+          <p id="persen"></p>
+          <p id="ringkas"></p>
+        </section>
+      </div>
+      <p class="note">Simulasi ini memakai data contoh. Angka yang kamu masukkan hanya dipakai di halaman ini.</p>
+    </main>
+  </body>
+</html>
