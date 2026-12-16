@@ -1,3 +1,4 @@
+import { periksaKategori } from './kategori.js'
 import { hitungAnggaran } from './anggaran.js'
 
 const elemen = id => document.getElementById(id)
@@ -35,7 +36,51 @@ function tampilkan() {
 
 form.addEventListener('input', tampilkan)
 form.addEventListener('submit', event => event.preventDefault())
-form.addEventListener('reset', () => setTimeout(tampilkan, 0))
+const pilihan = elemen('kategori')
+const inputBaru = elemen('baru')
+const pesanBaru = elemen('pesan-baru')
+const panelBaru = elemen('panel-baru')
+const petunjukBaru = pesanBaru.textContent
+
+function pesanKategori(masalah) {
+  pesanBaru.textContent = masalah || petunjukBaru
+  pesanBaru.toggleAttribute('data-error', Boolean(masalah))
+  inputBaru.setAttribute('aria-invalid', String(Boolean(masalah)))
+}
+
+function tambahKategori() {
+  const daftar = Array.from(pilihan.options, opsi => opsi.value)
+  const { nama, masalah } = periksaKategori(inputBaru.value, daftar)
+  pesanKategori(masalah)
+  if (masalah) {
+    inputBaru.focus()
+    return
+  }
+  const opsi = new Option(nama, nama, false, true)
+  opsi.dataset.baru = 'true'
+  pilihan.add(opsi)
+  pilihan.value = nama
+  inputBaru.value = ''
+  panelBaru.open = false
+  pilihan.focus()
+  tampilkan()
+}
+
+elemen('tambah').addEventListener('click', tambahKategori)
+inputBaru.addEventListener('input', () => pesanKategori())
+inputBaru.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && !event.isComposing) {
+    event.preventDefault()
+    tambahKategori()
+  }
+})
+form.addEventListener('reset', () => {
+  pilihan.querySelectorAll('option[data-baru]').forEach(opsi => opsi.remove())
+  panelBaru.open = false
+  pesanKategori()
+  setTimeout(tampilkan, 0)
+})
+
 elemen('contoh').addEventListener('click', () => {
   batas.value = '50000'
   belanja.value = '60000'

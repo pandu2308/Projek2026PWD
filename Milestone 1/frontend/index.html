@@ -25,6 +25,16 @@
             <option>Transportasi</option>
             <option>Hiburan</option>
           </select>
+          <details id="panel-baru">
+            <summary>Tambah kategori</summary>
+            <label for="baru">Nama kategori baru</label>
+            <div class="tambah-kategori">
+              <input type="text" id="baru" autocomplete="off" maxlength="40"
+                     placeholder="Contoh: Buku" aria-describedby="pesan-baru">
+              <button type="button" id="tambah">Tambah</button>
+            </div>
+            <small role="status" id="pesan-baru">Maksimal 40 karakter.</small>
+          </details>
           <label for="batas">Batas bulanan</label>
           <div class="rupiah">
             <span>Rp</span>
@@ -52,7 +62,7 @@
           <p id="ringkas"></p>
         </section>
       </div>
-      <p class="note">Simulasi ini memakai data contoh. Angka yang kamu masukkan hanya dipakai di halaman ini.</p>
+      <p class="note">Simulasi satu kategori. Nominal tetap sama saat berganti kategori. Atur ulang atau muat ulang halaman untuk menghapus kategori tambahan.</p>
     </main>
   </body>
 </html>
