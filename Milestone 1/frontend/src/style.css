@@ -87,3 +87,32 @@ section[data-status="lebih"], section[data-status="kesalahan"] { --aksen: #ffb89
   .category { margin-bottom: .5rem; }
   .track { margin-top: .7rem; }
 }
+
+#panel-baru { margin-top: .7rem; }
+#panel-baru summary {
+  cursor: pointer;
+  color: var(--hijau);
+  font-size: .9rem;
+  font-weight: 650;
+  width: fit-content;
+}
+#panel-baru summary:focus-visible, #baru:focus-visible {
+  outline: 3px solid #409073;
+  outline-offset: 2px;
+}
+.tambah-kategori { display: flex; gap: .55rem; flex-wrap: wrap; }
+#baru {
+  min-height: 2.85rem;
+  padding: 0 .8rem;
+  border: 1px solid #b8cac1;
+  border-radius: .65rem;
+  flex: 1 1 8rem;
+}
+#baru[aria-invalid="true"] { border-color: #a03721; }
+#pesan-baru[data-error] { color: #922916; }
+#tambah { background: var(--hijau); color: white; }
+@media (max-width: 400px) {
+  #tambah { flex: 1 1 auto; }
+  header, .brand { gap: .4rem; }
+  header { font-size: .8rem; }
+}
